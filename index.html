@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMS 3009A — Cheat Sheet S1 & S2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4;--paper:#ffffff;--border:#e5e0d5;
+  --ink:#1a1825;--soft:#6b6880;--softer:#a09cb8;
+  --orange:#e8550a;--teal:#0d9488;--purple:#7c3aed;
+  --green:#16a34a;--blue:#1d4ed8;--pink:#be185d;--gold:#b45309;
+  --code-bg:#1e1b2e;--code-txt:#a8e6cf;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.5;}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  background:var(--ink);color:white;
+  padding:20px 28px 16px;
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:3px solid var(--orange);
+}
+.page-header h1{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.page-header h1 span{color:var(--orange);}
+.page-header p{font-size:11px;color:#999;margin-top:2px;}
+.print-btn{background:var(--orange);color:white;border:none;padding:6px 14px;
+  border-radius:4px;font-size:12px;cursor:pointer;font-family:'Outfit',sans-serif;}
+.print-btn:hover{opacity:.85;}
+
+/* ── GRID LAYOUT ── */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px;}
+
+/* ── SECTION ── */
+.section{background:var(--paper);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.section.wide{grid-column:span 2;}
+.section.full{grid-column:span 3;}
+.sec-head{padding:8px 14px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;color:white;}
+.sec-head.orange{background:var(--orange);}
+.sec-head.teal{background:var(--teal);}
+.sec-head.purple{background:var(--purple);}
+.sec-head.green{background:var(--green);}
+.sec-head.blue{background:var(--blue);}
+.sec-head.pink{background:var(--pink);}
+.sec-head.gold{background:var(--gold);}
+.sec-head.ink{background:var(--ink);}
+.sec-body{padding:10px 14px;}
+
+/* ── ROWS ── */
+.row{display:flex;gap:6px;padding:5px 0;border-bottom:1px solid #f0ece5;align-items:flex-start;}
+.row:last-child{border-bottom:none;}
+.lbl{font-weight:600;color:var(--ink);font-size:12px;flex-shrink:0;min-width:80px;}
+.val{color:var(--soft);font-size:12px;line-height:1.5;}
+
+/* ── MNEM BOX ── */
+.mnem{background:#fffbeb;border:1px dashed #d97706;border-radius:6px;padding:8px 12px;margin:6px 0;}
+.mnem-title{font-size:10px;font-weight:700;color:#d97706;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.mnem-body{font-size:12px;color:var(--ink);line-height:1.6;}
+.mnem-body strong{color:#d97706;}
+
+/* ── TABLE ── */
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#f5f2ec;color:var(--ink);padding:6px 10px;text-align:left;font-weight:600;border-bottom:1px solid var(--border);}
+td{padding:6px 10px;border-bottom:1px solid #f0ece5;color:var(--soft);}
+td:first-child{font-weight:600;color:var(--ink);}
+tr:last-child td{border-bottom:none;}
+
+/* ── CODE SNIPPET ── */
+.code{background:var(--code-bg);color:var(--code-txt);font-family:'JetBrains Mono',monospace;
+  font-size:11px;padding:10px 12px;border-radius:6px;margin:6px 0;line-height:1.6;overflow-x:auto;}
+.kw{color:#c792ea;}.cls{color:#82aaff;}.fn{color:#2dd4bf;}.str{color:#c3e88d;}.cm{color:#546e7a;font-style:italic;}
+
+/* ── BADGES ── */
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;}
+.badge{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:500;}
+.badge.pro{background:#dcfce7;color:#166534;}
+.badge.con{background:#fee2e2;color:#991b1b;}
+.badge.neu{background:#ede9fe;color:#5b21b6;}
+.badge.warn{background:#fef3c7;color:#92400e;}
+
+/* ── FORMULA ── */
+.formula{background:#f0fdf4;border:1px solid #86efac;border-radius:6px;padding:8px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green);text-align:center;margin:6px 0;}
+
+/* ── CALLOUT ── */
+.callout{background:#fef3c7;border-left:3px solid #d97706;padding:8px 12px;border-radius:0 6px 6px 0;margin:6px 0;font-size:12px;color:var(--ink);}
+
+/* ── PRINT ── */
+@media print{
+  .print-btn{display:none;}
+  .grid{gap:8px;padding:8px;}
+  body{font-size:11px;}
+  .page-header{padding:12px 20px;}
+}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr;} .section.wide,.section.full{grid-column:span 2;}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;} .section.wide,.section.full{grid-column:span 1;}}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <h1>COMS 3009A — <span>Cheat Sheet</span> S1 &amp; S2</h1>
+    <p>Introduction &amp; Methodologies · Requirements Engineering · Wits University</p>
+  </div>
+  <button class="print-btn" onclick="window.print()">🖨 Print</button>
+</div>
+
+<div class="grid">
+
+<!-- ── SOFTWARE DESIGN ASPECTS ── -->
+<div class="section">
+  <div class="sec-head orange">📐 What is Software Design?</div>
+  <div class="sec-body">
+    <p style="color:var(--soft);font-size:12px;margin-bottom:8px">Problem solving + planning a solution (low-level: algorithms &amp; components · high-level: architecture)</p>
+    <div class="mnem">
+      <div class="mnem-title">🧠 Mnemonic — ROADS</div>
+      <div class="mnem-body"><strong>R</strong>equirements · <strong>O</strong>bject-oriented · <strong>A</strong>rchitecture · <strong>D</strong>esign patterns · <strong>S</strong>oftware testing</div>
+    </div>
+    <div class="row"><span class="lbl">Engineer</span><span class="val">Understands &amp; DESIGNS the system</span></div>
+    <div class="row"><span class="lbl">Programmer</span><span class="val">IMPLEMENTS the design (may be same person)</span></div>
+    <div class="row"><span class="lbl">Actor</span><span class="val">External entity that interacts with system</span></div>
+    <div class="row"><span class="lbl">Concept</span><span class="val">Agent working inside system to make it function</span></div>
+  </div>
+</div>
+
+<!-- ── 3 METHODOLOGIES ── -->
+<div class="section wide">
+  <div class="sec-head teal">🔄 3 Development Methodologies — Mnemonic: WIA</div>
+  <div class="sec-body">
+    <table>
+      <tr><th>Method</th><th>How it works</th><th>Pros</th><th>Cons</th></tr>
+      <tr>
+        <td>🌊 Waterfall</td>
+        <td>One phase after another, unidirectional. Requirements → Design → Implement → Verify → Maintain</td>
+        <td>Simple, easy to manage</td>
+        <td>Product only at end · locked in · no feedback · high risk</td>
+      </tr>
+      <tr>
+        <td>🔁 Iterative &amp; Incremental (I&amp;I)</td>
+        <td>Build MVP, add increments (defined by AMOUNT OF WORK). Repeat: Plan → Analyse → Implement → Test → Deploy</td>
+        <td>MVP sooner · feedback per cycle · handles change</td>
+        <td>Harder to manage · defining increments is tricky</td>
+      </tr>
+      <tr>
+        <td>⚡ Agile</td>
+        <td>Builds on I&amp;I. Increments = TIME-BOXED SPRINTS. Collaboration over heavy planning.</td>
+        <td>Early releases · constant feedback · simple</td>
+        <td>Needs discipline · time estimation critical · frequent client meetings needed</td>
+      </tr>
+    </table>
+    <div class="callout" style="margin-top:8px">⚠️ <strong>Agile vs I&I:</strong> Agile = <em>time-bounded</em> sprints. I&I = <em>work-bounded</em> increments. Agile IS a type of I&I.</div>
+  </div>
+</div>
+
+<!-- ── SCRUM ROLES ── -->
+<div class="section">
+  <div class="sec-head purple">🏉 Scrum Roles</div>
+  <div class="sec-body">
+    <div class="row"><span class="lbl">👑 Product Owner</span><span class="val">Owns the vision. Reprioritises backlog constantly. FINAL ARBITER on requirements.</span></div>
+    <div class="row"><span class="lbl">🏃 ScrumMaster</span><span class="val">Part of dev team. Facilitates process. Removes impediments. LEADER, NOT MANAGER.</span></div>
+    <div class="row"><span class="lbl">🧑‍💻 Dev Team</span><span class="val">Devs, analysts, designers. Autonomous on HOW to build. Collaborative.</span></div>
+    <div class="row"><span class="lbl">📋 Product Backlog</span><span class="val">Ranked list of ALL requirements (user stories).</span></div>
+    <div class="row"><span class="lbl">📌 Sprint Backlog</span><span class="val">Items selected for THIS sprint, broken into tasks.</span></div>
+    <div class="row"><span class="lbl">✅ Definition of Done</span><span class="val">Code complete + deployed to env + adequately tested</span></div>
+  </div>
+</div>
+
+<!-- ── SCRUM CEREMONIES ── -->
+<div class="section wide">
+  <div class="sec-head purple">🏉 Scrum Ceremonies — Mnemonic: "Please Don't Rush Retro Backlog"</div>
+  <div class="sec-body">
+    <table>
+      <tr><th>#</th><th>Ceremony</th><th>When</th><th>What happens</th><th>Key note</th></tr>
+      <tr><td>1</td><td>Sprint Planning</td><td>Start of sprint</td><td>Team + PO select backlog items. 2nd half: devs break into tasks.</td><td>Estimate how many items fit in time window.</td></tr>
+      <tr><td>2</td><td>Daily Scrum</td><td>Every day (~15 min)</td><td>Yesterday / Today / Impediments. WhatsApp/Discord counts.</td><td>Commitment to yourself and team.</td></tr>
+      <tr><td>3</td><td>Sprint Review</td><td>End of sprint</td><td>Live demo to product owner. PO decides what is "Done".</td><td>PRODUCT check (does software work?)</td></tr>
+      <tr><td>4</td><td>Sprint Retrospective</td><td>After Review</td><td>How did the TEAM work? Improvements. Blame-free safe space.</td><td>PROCESS check (not the same as Review!)</td></tr>
+      <tr><td>5</td><td>Backlog Refinement</td><td>During sprint</td><td>Break large items down. Adjust estimates. Prune. Reprioritise.</td><td>Top items are most granular; 1 top priority.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ── REQUIREMENTS TYPES ── -->
+<div class="section">
+  <div class="sec-head green">📋 Types of Requirements</div>
+  <div class="sec-body">
+    <div class="row"><span class="lbl">Functional</span><span class="val">WHAT the system does. Features for task completion.</span></div>
+    <div class="row"><span class="lbl">Non-Functional</span><span class="val">HOW WELL the system does it. Quality attributes.</span></div>
+    <div class="mnem">
+      <div class="mnem-title">🧠 Non-Functional: USRPAS</div>
+      <div class="mnem-body"><strong>U</strong>sability · <strong>S</strong>ecurity · <strong>R</strong>eliability · <strong>P</strong>erformance · <strong>A</strong>vailability · <strong>S</strong>calability</div>
+    </div>
+    <div class="row"><span class="lbl">UI Req</span><span class="val">High-level interface appearance. Don't over-detail.</span></div>
+    <table style="margin-top:8px">
+      <tr><th>Artefact</th><th>Fidelity</th><th>Purpose</th></tr>
+      <tr><td>Wireframe</td><td>🟡 Low</td><td>Structure &amp; format sketch</td></tr>
+      <tr><td>Mockup</td><td>🟠 Medium</td><td>Realistic visuals &amp; colours</td></tr>
+      <tr><td>Prototype</td><td>🔴 High</td><td>Interactive simulation</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ── REQUIREMENTS ENGINEERING ── -->
+<div class="section">
+  <div class="sec-head green">🛠 Requirements Engineering — GAS</div>
+  <div class="sec-body">
+    <div class="mnem">
+      <div class="mnem-title">🧠 Mnemonic: GAS</div>
+      <div class="mnem-body"><strong>G</strong>athering → <strong>A</strong>nalysis → <strong>S</strong>pecification</div>
+    </div>
+    <div class="row"><span class="lbl">Gathering</span><span class="val">Help client define what is required. Interviews, workshops.</span></div>
+    <div class="row"><span class="lbl">Analysis</span><span class="val">Refine &amp; modify. Check feasibility. Identify business rules. Back-and-forth with client.</span></div>
+    <div class="row"><span class="lbl">Specification</span><span class="val">Document formally. User stories, UML, acceptance tests. Ensures traceability.</span></div>
+    <div class="mnem">
+      <div class="mnem-title">🧠 Good Requirements: DATAT</div>
+      <div class="mnem-body"><strong>D</strong>ocumented · <strong>A</strong>ctionable · <strong>T</strong>raceable · <strong>A</strong>cceptance-testable · <strong>T</strong>ied to business needs</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── USER STORIES ── -->
+<div class="section">
+  <div class="sec-head blue">📖 User Stories</div>
+  <div class="sec-body">
+    <p style="font-size:12px;color:var(--soft);margin-bottom:8px">Preferred tool in Agile. Focus on USER benefits, not system benefits.</p>
+    <div style="background:#f0f9ff;border:1px solid #93c5fd;border-radius:6px;padding:8px 12px;font-size:12px;margin-bottom:8px;">
+      <strong>As a</strong> <span style="color:var(--blue)">[role]</span>, <strong>I can</strong> <span style="color:var(--green)">[capability]</span>, <strong>so that</strong> <span style="color:var(--pink)">[business value]</span>.<br>
+      <span style="color:var(--softer);font-size:11px">e.g. As a <em>tenant</em>, I can <em>unlock the doors</em> to <em>enter my apartment</em>.</span>
+    </div>
+    <div class="row"><span class="lbl">WWW rule</span><span class="val">Who · What · Why (the 3 parts of every story)</span></div>
+    <div class="row"><span class="lbl">Must have</span><span class="val">At least 1 acceptance test (test-driven development)</span></div>
+    <div class="row"><span class="lbl">Focus on</span><span class="val">User benefit, NOT system behaviour</span></div>
+  </div>
+</div>
+
+<!-- ── UAT ── -->
+<div class="section">
+  <div class="sec-head pink">✅ Acceptance Testing</div>
+  <div class="sec-body">
+    <p style="font-size:12px;color:var(--soft);margin-bottom:8px">Specifies, for a given situation, the output the system will produce. How we know a requirement is MET.</p>
+    <div style="background:#fdf2f8;border:1px solid #f9a8d4;border-radius:6px;padding:8px 12px;font-size:12px;margin-bottom:8px;">
+      <strong style="color:var(--teal)">Given</strong> [precondition], <strong style="color:var(--gold)">When</strong> [action], <strong style="color:var(--green)">Then</strong> [expected outcome].<br>
+      <span style="color:var(--softer);font-size:11px">e.g. <em>Given</em> I have the correct password, <em>When</em> I fill it in, <em>Then</em> my door unlocks.</span>
+    </div>
+    <div class="row"><span class="lbl">UAT</span><span class="val">User Acceptance Test — works for user (user-focused)</span></div>
+    <div class="row"><span class="lbl">OAT</span><span class="val">Operational Acceptance Test — system readiness (system-focused)</span></div>
+    <div class="row"><span class="lbl">NFT</span><span class="val">Non-Functional Test — e.g. "Responds in under 1 second"</span></div>
+  </div>
+</div>
+
+<!-- ── USE CASE DIAGRAM ── -->
+<div class="section">
+  <div class="sec-head blue">📊 Use Case Diagrams (UML)</div>
+  <div class="sec-body">
+    <p style="font-size:12px;color:var(--soft);margin-bottom:8px">List of actions defining interactions between a role and a system to achieve a goal.</p>
+    <table>
+      <tr><th>Symbol</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>🥚 Oval</td><td>Use Case</td><td>"Eat Food"</td></tr>
+      <tr><td>🧍 Stick figure</td><td>Actor</td><td>Customer, Chef</td></tr>
+      <tr><td>📦 Rectangle</td><td>System Boundary</td><td>"Restaurant"</td></tr>
+      <tr><td>— Line</td><td>Association</td><td>Actor ↔ Use Case</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ── SIZING & VELOCITY ── -->
+<div class="section">
+  <div class="sec-head gold">📏 Sizing &amp; Velocity</div>
+  <div class="sec-body">
+    <div class="formula">Duration = Total Size ÷ Velocity</div>
+    <div class="row"><span class="lbl">Story Points</span><span class="val">Relative size estimate assigned to each user story</span></div>
+    <div class="row"><span class="lbl">Velocity</span><span class="val">Points completed per sprint (from past performance)</span></div>
+    <div class="row"><span class="lbl">Burn-up</span><span class="val">Chart showing total work done vs total scope over time</span></div>
+    <div class="row"><span class="lbl">Example</span><span class="val">50 pts total ÷ 10 pts/sprint = 5 sprints</span></div>
+  </div>
+</div>
+
+<!-- ── PRIORITISATION ── -->
+<div class="section">
+  <div class="sec-head gold">⚖️ Eisenhower Prioritisation Matrix</div>
+  <div class="sec-body">
+    <div class="mnem">
+      <div class="mnem-title">🧠 "Do Plan Delegate Eliminate"</div>
+      <div class="mnem-body">Read clockwise from top-left (Q1 → Q2 → Q4 → Q3)</div>
+    </div>
+    <table>
+      <tr><th></th><th>URGENT</th><th>NOT URGENT</th></tr>
+      <tr><td><strong>IMPORTANT</strong></td><td>Q1 → <strong>DO 🔥</strong></td><td>Q2 → <strong>PLAN 📅</strong></td></tr>
+      <tr><td><strong>NOT IMPORTANT</strong></td><td>Q3 → <strong>DELEGATE 👋</strong></td><td>Q4 → <strong>ELIMINATE 🗑</strong></td></tr>
+    </table>
+    <p style="font-size:11px;color:var(--softer);margin-top:8px">Rank ordering is often easier than assigning numerical priority points.</p>
+  </div>
+</div>
+
+<!-- ── KEY EXAM DISTINCTIONS ── -->
+<div class="section full">
+  <div class="sec-head ink">⚡ KEY EXAM DISTINCTIONS — Don't Mix These Up!</div>
+  <div class="sec-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 14px;">
+    <div style="background:#fff3e0;border-radius:6px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--orange);font-size:12px;margin-bottom:6px">Sprint Review vs Retrospective</div>
+      <div style="font-size:12px;color:var(--soft)"><strong>Review</strong> = does the PRODUCT work? (demo to PO)<br><strong>Retro</strong> = did the TEAM work well? (process, not product)</div>
+    </div>
+    <div style="background:#e8f5e9;border-radius:6px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--green);font-size:12px;margin-bottom:6px">Agile vs I&I</div>
+      <div style="font-size:12px;color:var(--soft)"><strong>Agile</strong> = time-bounded (sprints)<br><strong>I&I</strong> = work-bounded (amount of work)<br>Agile IS a type of I&I</div>
+    </div>
+    <div style="background:#ede7f6;border-radius:6px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--purple);font-size:12px;margin-bottom:6px">User Story vs Use Case</div>
+      <div style="font-size:12px;color:var(--soft)"><strong>User Story</strong> = who-what-why, focused on user benefit, Agile tool<br><strong>Use Case</strong> = UML diagram with actors &amp; system boundary</div>
+    </div>
+    <div style="background:#e3f2fd;border-radius:6px;padding:10px 12px;">
+      <div style="font-weight:700;color:var(--blue);font-size:12px;margin-bottom:6px">Functional vs Non-Functional</div>
+      <div style="font-size:12px;color:var(--soft)"><strong>Functional</strong> = WHAT the system does (login, search, withdraw)<br><strong>Non-Functional</strong> = HOW WELL it does it (USRPAS)</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end grid -->
+</body>
+</html>
